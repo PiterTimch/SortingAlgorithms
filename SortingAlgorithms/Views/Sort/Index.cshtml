@@ -1,0 +1,40 @@
+﻿@model SortViewModel
+
+@{
+    ViewBag.Title = "Сортування";
+}
+
+<h2>Сортування масиву</h2>
+
+@using (Html.BeginForm())
+{
+    <label>Введіть масив чисел (через кому або пробіл):</label>
+    <br />
+    @Html.TextBoxFor(m => m.InputArray, new { style = "width:300px;" })
+    <br />
+    <br />
+
+    <label>Алгоритм сортування:</label>
+    <br />
+
+    <select name="Algorithm">
+        <option value="merge">Сортування злиттям</option>
+        <option value="insertion">Сортування вставками</option>
+        <option value="bubble">Бульбашкове сортування</option>
+    </select>
+
+    <br />
+    <br />
+
+    <button type="submit">Сортувати</button>
+}
+
+@if (Model.Result != null)
+{
+    <h3>Результат:</h3>
+    <p>@string.Join(", ", Model.Result)</p>
+
+    <h4>Час виконання:</h4>
+    <p>@Model.TimeTiks tk</p>
+}
+
